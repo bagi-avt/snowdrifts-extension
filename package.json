@@ -1,0 +1,18 @@
+{
+  "name": "snowdrifts-extension",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "npm run typecheck && rm -rf dist && cp -R public dist && esbuild src/background.ts src/content.ts --bundle --charset=utf8 --outdir=dist",
+    "zip": "npm run build && rm -f snowdrifts-extension.zip && cd dist && zip -qr ../snowdrifts-extension.zip . -x '.DS_Store' '*/.DS_Store'"
+  },
+  "dependencies": {
+    "snowdrifts": "^1.2.4"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.25.0",
+    "typescript": "^7.1.2"
+  }
+}
